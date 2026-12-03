@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/Siteation/magento2-storeinfo/compare/4.0.3...main
 
+### Added
+
+- An ACL resource `Siteation_StoreInfo::config` ("Store Info", under Stores > Settings > Configuration) now guards the Store Info config section.
+  Admin roles that don't have full access need this resource granted to keep seeing the section.
+
 ## [4.0.3] - 2026-11-23
 
 [4.0.3]: https://github.com/Siteation/magento2-storeinfo/compare/4.0.2...4.0.3
