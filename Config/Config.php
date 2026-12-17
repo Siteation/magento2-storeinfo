@@ -49,4 +49,10 @@ class Config
         $path = sprintf('siteation_storeinfo/opening_hours/%s', $attribute);
         return $this->scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE);
     }
+
+    public function getStoreInfoOpenStatus(string $attribute): mixed
+    {
+        $path = sprintf('siteation_storeinfo/open_status/%s', $attribute);
+        return $this->scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE);
+    }
 }

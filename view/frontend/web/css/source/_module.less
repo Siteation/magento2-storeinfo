@@ -56,4 +56,43 @@
             margin-block: 0;
         }
     }
+
+    [data-storeinfo-open-status] {
+        display: flex;
+        align-items: center;
+        gap: @indent__s;
+
+        [data-role='indicator'] {
+            flex-shrink: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+
+        &[data-status='open'] [data-role='indicator'] {
+            background-color: #16a34a;
+        }
+
+        &[data-status='closing'] [data-role='indicator'] {
+            background-color: #f97316;
+        }
+    }
+
+    // The header panel only shows from tablet up, on mobile its links move into the menu
+    .panel.header .storeinfo-open-status-top {
+        display: none;
+    }
+
+    .storeinfo [data-storeinfo-open-status] {
+        margin-bottom: @indent__s;
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .panel.header .storeinfo-open-status-top {
+        display: flex;
+        float: left;
+        line-height: 20px;
+    }
 }

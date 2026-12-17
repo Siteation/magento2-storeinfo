@@ -1,0 +1,52 @@
+<?php declare(strict_types=1);
+
+/**
+ * @author Siteation (https://siteation.dev/)
+ * @copyright Copyright 2021 Siteation (https://siteation.dev/)
+ * @license MIT
+ */
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+use Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus;
+
+/**
+ * One open status sentence, it can be placed any number of times per page.
+ * The status is filled in by the storeinfo.open-status.script block, with Alpine on Hyvä and a widget on Luma.
+ * Until then it is invisible but keeps the height of one line, so showing it causes no layout shift.
+ */
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/** @var StoreInfoOpenStatus $storeInfoOpenStatus */
+$storeInfoOpenStatus = $block->getStoreInfoOpenStatus();
+
+$classes = $block->getCssClasses() ?: 'storeinfo-open-status flex items-center gap-2';
+$indicatorClasses = $block->getIndicatorCssClasses() ?? 'inline-block w-2.5 h-2.5 flex-shrink-0 rounded-full';
+
+$showIndicator = $block->getShowIndicator() === null
+    || filter_var($block->getShowIndicator(), FILTER_VALIDATE_BOOLEAN);
+?>
+
+<?php if ($storeInfoOpenStatus && $storeInfoOpenStatus->enabled()): ?>
+    <div
+        data-storeinfo-open-status
+        x-data="storeInfoOpenStatus"
+        :data-status="state"
+        :style="statusStyle"
+        role="status"
+        class="<?= $escaper->escapeHtmlAttr($classes) ?>"
+        style="visibility: hidden"
+    >
+        <?php if ($showIndicator): ?>
+            <span
+                data-role="indicator"
+                aria-hidden="true"
+                class="<?= $escaper->escapeHtmlAttr($indicatorClasses) ?>"
+                :class="indicatorClass"
+            ></span>
+        <?php endif; ?>
+        <span data-role="message" x-text="message">&nbsp;</span>
+    </div>
+<?php endif; ?>

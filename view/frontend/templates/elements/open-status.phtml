@@ -1,0 +1,71 @@
+<?php declare(strict_types=1);
+
+/**
+ * @author Siteation (https://siteation.dev/)
+ * @copyright Copyright 2021 Siteation (https://siteation.dev/)
+ * @license MIT
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\CmsLiveviewEditor\Block\Element;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus;
+
+/** @var ViewModelRegistry $viewModels */
+/** @var Element $block */
+/** @var Escaper $escaper */
+
+/** @var StoreInfoOpenStatus $storeInfoOpenStatus */
+$storeInfoOpenStatus = $viewModels->require(StoreInfoOpenStatus::class);
+
+$appearance = $block->getData('appearance');
+
+$bgColor = $block->getData('background_color');
+$fgColor = $block->getData('text_color');
+$styles = array_filter([
+    $bgColor ? "background-color: {$escaper->escapeHtml($bgColor)}" : '',
+    $fgColor ? "color: {$escaper->escapeHtml($fgColor)}" : ''
+]);
+$styleAttr = !empty($styles) ? ' style="' . implode('; ', $styles) . ';"' : '';
+
+$classes = implode(' ', array_filter([
+    $block->getClasses() ?: 'storeinfo',
+    $appearance === 'card' ? 'card' : '',
+    $appearance === 'card-elevated' ? 'card shadow-lg' : ''
+]));
+
+$headingTag = $block->getHeadingTag() ?? 'h2';
+$headingText = $block->getHeading();
+$headingClasses = implode(' ', array_filter([
+    'mb-4',
+    $block->getHeadingClasses() === "default" ? '!text-base !leading-5 !font-semibold tracking-wider uppercase' : '',
+    $block->getHeadingClasses() === "large" ? '!text-2xl !lg:text-4xl' : ''
+]));
+?>
+
+<?php if ($storeInfoOpenStatus->enabled()): ?>
+    <div
+        <?= $escaper->escapeHtmlAttr($block->renderBlockId()) ?>
+        class="<?= $escaper->escapeHtmlAttr($classes) ?>"
+        data-liveview-element="storeinfo-open-status"
+        <?= /** @noEscape */ $styleAttr ?>
+        <?= /** @noEscape */ $block->getEditorAttrs() ?>
+    >
+        <?php if($headingText): ?>
+            <<?= $escaper->escapeHtmlAttr($headingTag) ?>
+                class="<?= $escaper->escapeHtmlAttr($headingClasses) ?>"
+            >
+                <?= $escaper->escapeHtml($headingText); ?>
+            </<?= $escaper->escapeHtmlAttr($headingTag) ?>>
+        <?php endif; ?>
+        <?= /** @noEscape */ $block->getLayout()
+            ->createBlock(Template::class)
+            ->setTemplate('Siteation_StoreInfo::html/open-status.phtml')
+            ->setData('store_info_open_status', $storeInfoOpenStatus)
+            ->setData('show_indicator', $block->getData('show_indicator') ?? true)
+            ->toHtml() ?>
+    </div>
+<?php else: ?>
+    <?= /** @noEscape */ $block->renderEditorMessage(['preview_message' => __('Open Status is disabled')]) ?>
+<?php endif; ?>

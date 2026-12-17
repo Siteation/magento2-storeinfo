@@ -34,6 +34,7 @@ $showFullNameOfDay = $block->getShowFullNameOfDay() !== null ? $block->getShowFu
                 <?= $escaper->escapeHtml($headingText); ?>
             </<?= $escaper->escapeHtmlAttr($headingTag) ?>>
         <?php endif; ?>
+        <?= $block->getChildHtml('open_status') ?>
         <dl class="grid grid-cols-[auto_1fr] gap-y-1 gap-x-2">
             <?php foreach ($storeInfoHours->getOpeningHours() as $day): ?>
                 <dt class="font-semibold"><?= $escaper->escapeHtmlAttr(

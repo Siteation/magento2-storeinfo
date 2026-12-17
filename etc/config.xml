@@ -37,6 +37,13 @@
                     </item5>
                 </daily_hours>
             </opening_hours>
+            <open_status>
+                <enabled>0</enabled>
+                <closing_soon_minutes>30</closing_soon_minutes>
+                <countdown_minutes>60</countdown_minutes>
+                <lookahead_days>14</lookahead_days>
+                <time_format>24h</time_format>
+            </open_status>
         </siteation_storeinfo>
     </default>
 </config>
