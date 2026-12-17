@@ -37,7 +37,7 @@
             translate="label">
             <label>Store Info</label>
             <tab>siteation</tab>
-            <resource>Magento_Backend::store</resource>
+            <resource>Siteation_StoreInfo::config</resource>
 
             <group id="schema_data" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
                 <label>Schema Data</label>

@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An ACL resource `Siteation_StoreInfo::config` ("Store Info", under Stores > Settings > Configuration) now guards the Store Info config section.
+  Admin roles that don't have full access need this resource granted to keep seeing the section.
 - Open Status, a live sentence such as "Open today until 18:00", based on the Opening Hours.
   Available as a template for Luma and Hyvä and as a Hyvä CMS component, disabled by default.
   Once enabled it shows in the Opening Hours block, and on Luma also in the header panel.
