@@ -71,6 +71,63 @@ Besides this the Siteation Storeinfo also adds even more usefull fields under `S
 [preview-7]: ./assets/notices-admin.webp "Preview of the Magento2 admin store information Siteation StoreInfo Notices"
 [preview-8]: ./assets/notices.webp "Preview of the Siteation StoreInfo Notices"
 
+### Open Status
+
+A short live sentence about whether the store is open, based on the Opening Hours,
+such as "Open today until 18:00", "Closes in 25 minutes, at 18:00" or "Closed, opens Monday at 09:00".
+A coloured dot before the sentence shows the state at a glance.
+
+The status is computed in the browser, in the store timezone.
+Pages from the full page cache stay correct, and the sentence changes on the minute the store opens or closes.
+
+Enable it under `Stores > Configuration > Siteation > StoreInfo > Open Status`.
+The Opening Hours of Operation must then use a notation like `9:00-18:00`, `9:00-12:00, 13:00-18:00` or `Closed`,
+unreadable hours are refused on save. A missing day counts as closed.
+
+- **Opening Hours Exceptions**, dates (`YYYY-MM-DD`) with other hours than usual, such as holidays. Blank hours means closed.
+- **Closing Soon** and **Opening Soon**, the minutes before closing and opening that are counted down.
+- **Look Ahead**, how many days to look for the next opening. Without one the status is hidden.
+- **Time Format**, `09:00` or `9u`.
+- **Sentences**, an override for each sentence, blank uses the translated default.
+
+Once enabled, the status shows above the days in the Opening Hours block (`storeinfo.hours.open-status`),
+and on Luma also on the left of the header panel from tablet up (`storeinfo.open-status.top` in `header.panel`).
+Remove either with `<referenceBlock name="..." remove="true"/>`.
+
+Place it anywhere else with layout XML, any number of times per page, or on Hyvä with the CMS component **Open Status**:
+
+```xml
+<referenceContainer name="page.top">
+    <block name="page.top.open-status" template="Siteation_StoreInfo::html/open-status.phtml">
+        <arguments>
+            <argument name="store_info_open_status" xsi:type="object">Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus</argument>
+            <argument name="css_classes" xsi:type="string">flex items-center gap-2 text-sm</argument>
+            <argument name="show_indicator" xsi:type="boolean">true</argument>
+        </arguments>
+    </block>
+</referenceContainer>
+```
+
+On Hyvä the dot colours can be changed on the `storeinfo.open-status.script` block, on Luma they come from `_module.less`:
+
+```xml
+<referenceBlock name="storeinfo.open-status.script">
+    <arguments>
+        <argument name="indicator_classes" xsi:type="array">
+            <item name="open" xsi:type="string">bg-green-600</item>
+            <item name="closing" xsi:type="string">bg-orange-500</item>
+            <item name="opening" xsi:type="string">bg-slate-400</item>
+            <item name="closed" xsi:type="string">bg-slate-400</item>
+        </argument>
+    </arguments>
+</referenceBlock>
+```
+
+Saving the hours or the open status settings purges the cached pages that show the status.
+In developer mode `?open_status_now=2026-12-24T17:40` fakes the current date and time of the store.
+
+Overnight hours, such as `22:00-02:00`, are not supported.
+
 ### Hyva CMS
 
 | CMS          | Picker        |

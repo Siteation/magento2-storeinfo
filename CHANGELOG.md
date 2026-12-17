@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/Siteation/magento2-storeinfo/compare/4.0.3...main
 
+### Added
+
+- Open Status, a live sentence such as "Open today until 18:00", based on the Opening Hours.
+  Available as a template for Luma and Hyvä and as a Hyvä CMS component, disabled by default.
+  Once enabled it shows in the Opening Hours block, and on Luma also in the header panel.
+- Opening Hours Exceptions, dates with other hours than usual, such as holidays.
+
 ## [4.0.3] - 2026-11-23
 
 [4.0.3]: https://github.com/Siteation/magento2-storeinfo/compare/4.0.2...4.0.3
