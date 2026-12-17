@@ -1,0 +1,26 @@
+<?php declare(strict_types=1);
+
+/**
+ * @author Siteation (https://siteation.dev/)
+ * @copyright Copyright 2021 Siteation (https://siteation.dev/)
+ * @license MIT
+ */
+
+use Magento\Framework\View\Element\Template;
+use Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus;
+
+/** @var Template $block */
+
+/** @var StoreInfoOpenStatus $storeInfoOpenStatus */
+$storeInfoOpenStatus = $block->getStoreInfoOpenStatus();
+?>
+
+<?php if ($storeInfoOpenStatus && $storeInfoOpenStatus->enabled()): ?>
+    <script type="text/x-magento-init">
+        {
+            "[data-storeinfo-open-status]": {
+                "Siteation_StoreInfo/js/open-status-widget": <?= /** @noEscape */ $storeInfoOpenStatus->getPayloadJson() ?>
+            }
+        }
+    </script>
+<?php endif; ?>

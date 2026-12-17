@@ -37,6 +37,30 @@
       "includes": "Hyva_CmsBase::etc/hyva_cms/default_advanced.json"
     }
   },
+  "storeinfo_open_status": {
+    "label": "Open Status",
+    "category": "StoreInfo",
+    "icon": "Siteation_StoreInfo::images/components/calendar-clock.svg",
+    "template": "Siteation_StoreInfo::elements/open-status.phtml",
+    "content": {
+      "includes": "Siteation_StoreInfo::etc/hyva_cms/default_heading.json",
+      "show_indicator": {
+        "label": "Show Status Dot",
+        "type": "boolean",
+        "default_value": "true"
+      }
+    },
+    "design": {
+      "includes": [
+        "Siteation_StoreInfo::etc/hyva_cms/styles.json",
+        "Siteation_StoreInfo::etc/hyva_cms/default_design_colors.json",
+        "Siteation_StoreInfo::etc/hyva_cms/default_design_heading.json"
+      ]
+    },
+    "advanced": {
+      "includes": "Hyva_CmsBase::etc/hyva_cms/default_advanced.json"
+    }
+  },
   "storeinfo_socials": {
     "label": "Socials",
     "category": "StoreInfo",

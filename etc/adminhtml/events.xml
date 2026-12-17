@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"
+>
+    <event name="admin_system_config_changed_section_siteation_storeinfo">
+        <observer
+            name="Siteation_StoreInfo_Clean_Open_Status_Cache"
+            instance="Siteation\StoreInfo\Observer\CleanOpenStatusCache"
+        />
+    </event>
+    <event name="admin_system_config_changed_section_general">
+        <observer
+            name="Siteation_StoreInfo_Clean_Open_Status_Cache"
+            instance="Siteation\StoreInfo\Observer\CleanOpenStatusCache"
+        />
+    </event>
+</config>

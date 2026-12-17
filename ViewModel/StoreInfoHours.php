@@ -43,6 +43,20 @@ class StoreInfoHours implements ArgumentInterface
         return is_array($dailyHours) ? array_filter($dailyHours, 'is_array') : [];
     }
 
+    /**
+     * Returns raw list of opening hours exceptions as a array, each row has a date, hours and label.
+     * Blank or invalid values give an empty list.
+     */
+    public function getHourExceptions(): array
+    {
+        $exceptions = $this->moduleConfig->getStoreInfoHours('exceptions');
+        if (is_string($exceptions)) {
+            $exceptions = json_decode($exceptions, true);
+        }
+
+        return is_array($exceptions) ? array_values(array_filter($exceptions, 'is_array')) : [];
+    }
+
     public function getFullNameOfDay($dayCode): string
     {
         $days = [

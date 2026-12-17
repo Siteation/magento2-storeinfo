@@ -82,8 +82,134 @@
                     showInStore="1" canRestore="1">
                     <label>Opening Hours of Operation</label>
                     <frontend_model>Siteation\StoreInfo\Block\Adminhtml\Form\Field\HourRanges</frontend_model>
-                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <backend_model>Siteation\StoreInfo\Model\Config\Backend\DailyHours</backend_model>
                     <comment>If Hours is blank the 'Store Hours of Operation' is used</comment>
+                </field>
+                <field id="exceptions" translate="label,comment" sortOrder="30" showInDefault="1" showInWebsite="1"
+                    showInStore="1">
+                    <label>Opening Hours Exceptions</label>
+                    <frontend_model>Siteation\StoreInfo\Block\Adminhtml\Form\Field\HourExceptions</frontend_model>
+                    <backend_model>Siteation\StoreInfo\Model\Config\Backend\HourExceptions</backend_model>
+                    <comment>Dates with other hours than usual, such as holidays, as YYYY-MM-DD. Blank Hours means closed. Used by the Open Status, past dates are ignored.</comment>
+                </field>
+            </group>
+
+            <group id="open_status" translate="label,comment" sortOrder="30" showInDefault="1" showInWebsite="1"
+                showInStore="1">
+                <label>Open Status</label>
+                <comment>A short live sentence such as "Open today until 18:00", based on the Opening Hours and computed in the browser in the store timezone.</comment>
+                <field id="enabled" translate="label,comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>The Opening Hours of Operation must then use a notation like "9:00-18:00", "9:00-12:00, 13:00-18:00" or "Closed".</comment>
+                </field>
+                <field id="closing_soon_minutes" translate="label,comment" type="text" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Closing Soon (Minutes)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>The last minutes before closing, counted down as "Closes in 25 minutes, at 18:00". 0 is never.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="countdown_minutes" translate="label,comment" type="text" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Opening Soon (Minutes)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>The last minutes before opening, counted down as "Opens in 40 minutes". 0 is never.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="lookahead_days" translate="label,comment" type="text" sortOrder="40" showInDefault="1"
+                    showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Look Ahead (Days)</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-60</validate>
+                    <comment>How far ahead to look for the next opening (1 to 60). Without one the status is hidden.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="time_format" translate="label" type="select" sortOrder="50" showInDefault="1"
+                    showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Time Format</label>
+                    <source_model>Siteation\StoreInfo\Model\Config\Source\TimeFormat</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_open" translate="label,comment" type="text" sortOrder="100" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sentence: Open</label>
+                    <comment>Blank uses "Open today until %1". %1 is the closing time.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_closes_in" translate="label,comment" type="text" sortOrder="110" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sentence: Closing Soon</label>
+                    <comment>Blank uses "Closes in %1 minutes, at %2". %1 is the minutes left, %2 the closing time.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_closes_in_one" translate="label,comment" type="text" sortOrder="120"
+                    showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sentence: Closing Soon (1 Minute)</label>
+                    <comment>Blank uses "Closes in 1 minute, at %2". %2 is the closing time.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_opens_today" translate="label,comment" type="text" sortOrder="130" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sentence: Opens Later Today</label>
+                    <comment>Blank uses "Closed, opens today at %1". %1 is the opening time. Also used during a break.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_opens_in" translate="label,comment" type="text" sortOrder="140" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sentence: Opening Soon</label>
+                    <comment>Blank uses "Opens in %1 minutes". %1 is the minutes left.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_opens_in_one" translate="label,comment" type="text" sortOrder="150"
+                    showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sentence: Opening Soon (1 Minute)</label>
+                    <comment>Blank uses "Opens in 1 minute".</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_opens_tomorrow" translate="label,comment" type="text" sortOrder="160"
+                    showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sentence: Opens Tomorrow</label>
+                    <comment>Blank uses "Closed, opens tomorrow at %1". %1 is the opening time.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_opens_on" translate="label,comment" type="text" sortOrder="170" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sentence: Opens Another Day</label>
+                    <comment>Blank uses "Closed, opens %2 at %1". %1 is the opening time, %2 the day.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="phrase_closed_exception" translate="label,comment" type="text" sortOrder="180"
+                    showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sentence: Closed Today (Exception)</label>
+                    <comment>Blank uses "Closed today, opens %2 at %1". Used when today is a closed exception. %1 is the opening time, %2 the day, %3 the exception label.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
                 </field>
             </group>
 

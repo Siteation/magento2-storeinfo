@@ -27,6 +27,27 @@
         </block>
     </referenceContainer>
 
+    <referenceContainer name="before.body.end">
+        <block
+            class="Siteation\StoreInfo\Block\OpenStatusScript"
+            name="storeinfo.open-status.script"
+            template="Siteation_StoreInfo::html/open-status-script.phtml"
+        >
+            <arguments>
+                <argument name="store_info_open_status" xsi:type="object">Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus</argument>
+            </arguments>
+        </block>
+    </referenceContainer>
+
+    <referenceContainer name="header.panel">
+        <block name="storeinfo.open-status.top" template="Siteation_StoreInfo::html/open-status.phtml" before="-">
+            <arguments>
+                <argument name="store_info_open_status" xsi:type="object">Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus</argument>
+                <argument name="css_classes" xsi:type="string">storeinfo-open-status storeinfo-open-status-top</argument>
+            </arguments>
+        </block>
+    </referenceContainer>
+
     <referenceContainer name="footer">
         <block name="storeinfo.address" template="Siteation_StoreInfo::html/address.phtml">
             <arguments>
@@ -40,6 +61,12 @@
                 <argument name="heading" xsi:type="string" translate="true">Opening Hours</argument>
                 <argument name="css_classes" xsi:type="string">footer-block storeinfo</argument>
             </arguments>
+            <block name="storeinfo.hours.open-status" as="open_status" template="Siteation_StoreInfo::html/open-status.phtml">
+                <arguments>
+                    <argument name="store_info_open_status" xsi:type="object">Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus</argument>
+                    <argument name="css_classes" xsi:type="string">storeinfo-open-status flex items-center gap-2 mb-2</argument>
+                </arguments>
+            </block>
         </block>
         <block name="storeinfo.socials" template="Siteation_StoreInfo::html/socials.phtml">
             <arguments>

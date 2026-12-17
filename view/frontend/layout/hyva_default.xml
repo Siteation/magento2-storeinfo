@@ -31,5 +31,12 @@
             <argument name="css_classes" xsi:type="string">pe-4 lg:w-1/4 md:w-1/2</argument>
         </arguments>
     </referenceBlock>
+
+    <referenceBlock name="storeinfo.open-status.top" remove="true"/>
+
+    <referenceBlock
+        name="storeinfo.open-status.script"
+        template="Siteation_StoreInfo::hyva/open-status-script.phtml"
+    />
     </body>
 </page>

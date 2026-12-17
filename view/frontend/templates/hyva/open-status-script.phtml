@@ -1,0 +1,92 @@
+<?php declare(strict_types=1);
+
+/**
+ * @author Siteation (https://siteation.dev/)
+ * @copyright Copyright 2021 Siteation (https://siteation.dev/)
+ * @license MIT
+ */
+
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+use Siteation\StoreInfo\ViewModel\StoreInfoOpenStatus;
+
+/**
+ * Open status data and the Alpine component "storeInfoOpenStatus", once per page.
+ * The status itself is computed by js/open-status.js, shared with Luma.
+ */
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+
+/** @var StoreInfoOpenStatus $storeInfoOpenStatus */
+$storeInfoOpenStatus = $block->getStoreInfoOpenStatus();
+
+$indicatorClasses = array_merge([
+    'open' => 'bg-green-600',
+    'closing' => 'bg-orange-500',
+    'opening' => 'bg-slate-400',
+    'closed' => 'bg-slate-400',
+], (array) $block->getIndicatorClasses());
+?>
+
+<?php if ($storeInfoOpenStatus && $storeInfoOpenStatus->enabled()): ?>
+    <script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Siteation_StoreInfo::js/open-status.js')) ?>"></script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            const openStatus = window.siteationOpenStatus(
+                <?= /** @noEscape */ $storeInfoOpenStatus->getPayloadJson() ?>
+            );
+            const indicatorClasses = <?= /** @noEscape */ json_encode($indicatorClasses, JSON_HEX_TAG) ?>;
+
+            Alpine.data('storeInfoOpenStatus', () => ({
+                state: 'closed',
+                message: '',
+                visible: false,
+                timer: null,
+                onVisibilityChange: null,
+
+                init() {
+                    this.onVisibilityChange = () => {
+                        if (document.visibilityState === 'visible') {
+                            this.evaluate();
+                        }
+                    };
+                    document.addEventListener('visibilitychange', this.onVisibilityChange);
+                    this.evaluate();
+                },
+
+                destroy() {
+                    clearTimeout(this.timer);
+                    document.removeEventListener('visibilitychange', this.onVisibilityChange);
+                },
+
+                evaluate() {
+                    clearTimeout(this.timer);
+                    let result;
+                    try {
+                        result = openStatus.compute();
+                    } catch (error) {
+                        this.visible = false;
+                        return;
+                    }
+
+                    this.state = result.state;
+                    this.message = result.message;
+                    this.visible = result.message !== '';
+                    this.timer = setTimeout(() => this.evaluate(), openStatus.delay(result));
+                },
+
+                get statusStyle() {
+                    return this.visible ? '' : 'display: none';
+                },
+
+                get indicatorClass() {
+                    return indicatorClasses[this.state] || indicatorClasses.closed;
+                }
+            }));
+        }, {once: true});
+    </script>
+    <?php isset($hyvaCsp) && $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>
